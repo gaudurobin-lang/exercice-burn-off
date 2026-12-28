@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Burn’Off avec Maurice</title>
+<meta name="claude:search" content="Site et application Burn’Off : Maurice, un bonhomme bâton en 3D, aide quand le travail pèse. Un écran du jour pour noter sa journée en un geste, une barre pour raconter ou trouver une fiche SOS, des jeux de rôle, un suivi et des repères de droit du travail. Accueil animé au défilement, bordeaux et blanc cassé.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf5ef"><meta name="apple-mobile-web-app-title" content="Burn’Off">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap">
+<style>
+/* Deux couleurs seulement : le bordeaux et le blanc cassé du logo. Le reste en est dérivé. */
+:root{color-scheme:light;--b:#984c50;--ink:#43191d;--c:#faf5ef;--w:#fffdfa;--t:#f3e4dc;--line:#dfc6bf;--soft:#76484a;--edge:#6e3135;--head:calc(70px + env(safe-area-inset-top,0px));--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--c);scroll-padding-top:84px}
+body{margin:0;background:var(--c);color:var(--ink);font:400 17px/1.55 Rubik,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.02;color:var(--b);text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,84px)}h2{font-size:clamp(32px,4.3vw,64px)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:var(--b);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:19px;background:var(--b);color:var(--c);font-weight:600;text-align:center;box-shadow:0 5px 0 var(--edge);transition:transform .12s,box-shadow .12s,background .2s}
+.btn:hover{background:#a4555a}.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--edge)}
+.btn.alt,.key{background:var(--w);color:var(--b);box-shadow:inset 0 0 0 2px var(--b),0 5px 0 var(--b);transition:transform .12s,box-shadow .12s,background .2s}.btn.alt:hover,.key:hover{background:var(--t)}.btn.alt:active,.key:active{transform:translateY(5px);box-shadow:inset 0 0 0 2px var(--b),0 0 0 var(--b)}
+.btn.s{min-height:44px;padding:8px 17px;border-radius:15px;font-size:15px}
+.btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.link{color:var(--b);font-weight:500;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="-2 -2 204 199"><g fill="var(--b)"><path fill-rule="evenodd" d="M18 0H62C86 0 100 12 100 27C100 39 92 46 82 48C93 50 100 58 100 70C100 86 88 95 64 95H18Q0 95 0 77V18Q0 0 18 0ZM57.5 31A7.5 7.5 0 1 0 42.5 31A7.5 7.5 0 1 0 57.5 31ZM57.5 61A7.5 7.5 0 1 0 42.5 61A7.5 7.5 0 1 0 57.5 61Z"/><path transform="translate(105)" d="M18 0H28Q42 0 42 14V62Q42 68 47 68Q52 68 52 62V14Q52 0 66 0H80Q95 0 95 16V70Q95 95 70 95H25Q0 95 0 70V18Q0 0 18 0Z"/><path transform="translate(0 100)" fill-rule="evenodd" d="M18 0H62C88 0 100 14 100 30C100 42 92 49 82 52C94 56 100 66 100 78V80Q100 95 86 95H66Q52 95 52 80V68Q52 62 47 62Q42 62 42 68V80Q42 95 28 95H16Q0 95 0 80V18Q0 0 18 0ZM57.5 34A7.5 7.5 0 1 0 42.5 34A7.5 7.5 0 1 0 57.5 34Z"/><path transform="translate(105 100)" d="M16 0H34Q42 0 47 8L56 24V14Q56 0 70 0H82Q95 0 95 15V78Q95 95 80 95H66Q58 95 54 88L42 66V80Q42 95 28 95H15Q0 95 0 80V16Q0 0 16 0Z"/></g><path fill="var(--bub,#fbe0d6)" stroke="var(--c)" stroke-width="3" d="M64 72H136Q160 72 160 97Q160 114 156 118L157 140L140 122H64Q38 122 38 97Q38 72 64 72Z"/><text x="99" y="110.500" text-anchor="middle" font-family="Rubik,Arial Black,sans-serif" font-weight="900" font-size="38" textLength="90" lengthAdjust="spacingAndGlyphs" fill="var(--b)">OFF</text></symbol>
+<symbol id="i-day" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19ZM9.500 20v-5h5v5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M7 4h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-5l-5 4.500V16a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M4 9a8.500 8.500 0 0 1 15-1.500M20 3.500V8h-4.500M20 15a8.500 8.500 0 0 1-15 1.500M4 20.500V16h4.500"/></symbol><symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><circle cx="12" cy="12" r="3.400"/><path d="m5.800 5.800 3.700 3.700m5 5 3.700 3.700m0-12.400-3.700 3.700m-5 5-3.700 3.700"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></symbol><symbol id="i-law" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2 6h5Zm16 0-3 6h5Z"/></symbol><symbol id="i-air" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h6"/></symbol><symbol id="i-pap" viewBox="0 0 24 24"><path d="m5 9 4-5 6 1 5 4-1 6-4 5-7-1-4-5Zm4-5 2 6-6-1m6 1 8-1m-8 1-3 9m3-9 5 9"/></symbol><symbol id="i-mot" viewBox="0 0 24 24"><path d="M3.500 7.500h17v12h-17ZM3.500 8l8.500 6 8.500-6"/></symbol><symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-lune" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.600 5.600 7 7m10 10 1.400 1.400m0-12.800L17 7M7 17l-1.400 1.400"/></symbol><symbol id="i-soir" viewBox="0 0 24 24"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5 10l1.800 1.800M19 10l-1.800 1.800"/></symbol><symbol id="i-fl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.500"/><path d="M12 9.500c-3-3-2-6 0-6s3 3 0 6Zm0 5c3 3 2 6 0 6s-3-3 0-6Zm2.500-2.500c3-3 6-2 6 0s-3 3-6 0Zm-5 0c-3 3-6 2-6 0s3-3 6 0Z"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="mau" viewBox="0 0 100 150"><g fill="none" stroke="#43191d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 112V140H31M60 112V140H69M32 72C22 80 20 90 23 100M68 72C80 72 84 62 86 48M86 48L80 41M86 48L88 39M86 48L94 43"/><path fill="#fffdfa" d="M36 62H64Q70 62 70 68L73 106Q73 113 66 113H34Q27 113 27 106L30 68Q30 62 36 62Z"/><path stroke-width="3" d="M29 78H71M28 96H72"/><circle cx="50" cy="34" r="27" fill="#fffdfa"/><path stroke-width="4" d="M39 41Q50 52 61 41"/></g><circle cx="41" cy="30" r="3.500" fill="#43191d"/><circle cx="59" cy="30" r="3.500" fill="#43191d"/><text x="50" y="90.500" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="700" font-size="10" fill="#43191d">Maurice</text></symbol></svg>
+
+<style>
+#bar{position:fixed;z-index:20;inset:0 0 auto;height:var(--head);display:flex;align-items:center;gap:16px;padding:env(safe-area-inset-top,0px) max(2.5vw,16px) 0;background:var(--c);border-bottom:1px solid var(--line);view-transition-name:bar}
+#home svg{display:block;width:52px;height:51px;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}#home:hover svg{transform:rotate(-5deg) scale(1.08)}
+#nav{display:flex;gap:2px;margin-right:auto}
+#nav button{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 13px;border-radius:15px;font-weight:500;white-space:nowrap;transition:background .2s}
+#nav .ic{width:20px;height:20px;color:var(--b)}
+#nav button:hover{background:var(--t)}#nav button[aria-current]{background:var(--b);color:var(--c)}#nav [aria-current] .ic{color:inherit}
+#nav .sh{display:none}
+#bar .btn{flex:none}
+@media(max-width:1120px){#nav .ic{display:none}#nav button{padding:8px 11px}}
+@media(max-width:960px){#nav .lg{display:none}#nav .sh{display:inline}#nav button{padding:8px 10px;font-size:16px}#bar{gap:10px}#inst{display:none}}
+@media(max-width:680px){:root{--tab:68px}#nav{position:fixed;inset:auto 0 0;height:calc(var(--tab) + env(safe-area-inset-bottom,0px));background:var(--c);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:0;margin:0;view-transition-name:tabs}
+#nav button{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:4px 0;font-size:13px;border-radius:16px}#nav .ic{display:block;width:23px;height:23px}#nav .no{display:none}#inst{display:inline-flex}#home{margin-right:auto}}
+</style>
+<header id="bar">
+<div id="hb"></div><button id="home" aria-label="Burn’Off, la présentation"><svg><use href="#logo"/></svg></button>
+<nav id="nav" aria-label="Menu"><button data-v="aujourdhui"><svg class="ic"><use href="#i-day"/></svg><span class="lg">Aujourd’hui</span><span class="sh">Jour</span></button><button data-v="maurice"><svg class="ic"><use href="#i-chat"/></svg>Maurice</button><button data-v="entrainement"><svg class="ic"><use href="#i-play"/></svg><span class="lg">M’entraîner</span><span class="sh">Répéter</span></button><button data-v="sos"><svg class="ic"><use href="#i-sos"/></svg><span class="lg">Fiches SOS</span><span class="sh">SOS</span></button><button data-v="suivi"><svg class="ic"><use href="#i-chart"/></svg><span class="lg">Mon suivi</span><span class="sh">Suivi</span></button><button data-v="droits" class="no"><svg class="ic"><use href="#i-law"/></svg><span class="lg">Mes droits</span><span class="sh">Droits</span></button></nav>
+<button class="btn alt s" id="inst" data-open="ins">Installer</button><button class="btn alt s" id="testb">Test</button><button class="btn s" id="sosb" data-open="urg">Urgence</button>
+</header>
+<style>
+/* barre « raconte », niveaux et lignes : communs à tout le site */
+.uni{position:relative;width:100%;max-width:640px}
+.ask{display:flex;gap:10px;align-items:flex-end;background:var(--w);border-radius:24px;box-shadow:inset 0 0 0 2px var(--b);padding:8px 8px 11px}
+.ask textarea,.ask input{flex:1;border:0;background:none;resize:none;padding:10px 12px;min-height:46px;max-height:150px;outline:0;font-size:17px;line-height:1.45;width:100%}
+.ask:focus-within{box-shadow:inset 0 0 0 3px var(--b)}
+.ask .btn{min-height:46px;padding:8px 19px;border-radius:16px}
+.hits{position:absolute;z-index:9;left:0;right:0;top:calc(100% + 8px);background:var(--w);border-radius:24px;padding:8px;box-shadow:inset 0 0 0 2px var(--b),0 18px 40px rgba(67,25,29,.18);display:grid;gap:2px}
+.hits button{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:52px;padding:9px 14px;border-radius:17px;font-weight:500;width:100%}.hits button:hover,.hits button:focus-visible{background:var(--t)}.hits .ic{color:var(--b)}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,.8vw,12px);width:100%;max-width:640px}
+.levels button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;padding:12px 4px;min-height:112px;border-radius:20px;font-weight:600;font-size:clamp(13px,1.15vw,16px);line-height:1.1;text-align:center}
+.levels .st{display:flex;flex-direction:column;gap:3px;justify-content:flex-end;height:53px}.levels .st i{width:24px;height:11px;border-radius:4px;background:currentColor}.levels .st:empty::before{content:"";width:24px;height:4px;border-radius:3px;background:currentColor;opacity:.45}
+.levels [aria-pressed=true]{background:var(--b);color:var(--c);transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.rows{margin-top:24px;display:grid;gap:13px}
+.rows>button{display:flex;width:100%;align-items:center;gap:16px;padding:15px 20px;border-radius:21px;text-align:left}
+.rows b{display:block;font-size:clamp(18px,1.5vw,21px);font-weight:600;letter-spacing:-.01em;line-height:1.2}.rows span{display:block;color:var(--soft);font-size:15px;margin-top:3px}.rows div{flex:1}
+.rows .ic,.tile .ic:last-child{transition:transform .25s cubic-bezier(.3,1.7,.5,1)}.rows>button:hover .ic{transform:translateX(5px)}
+.sug{display:flex;flex-wrap:wrap;gap:10px}.sug button,.chip{min-height:44px;padding:9px 16px;border-radius:15px;font-weight:500;background:var(--w);box-shadow:inset 0 0 0 1.5px var(--b),0 3px 0 var(--b);transition:transform .12s,box-shadow .12s,background .2s}
+.sug button:hover,.chip:hover{background:var(--t)}.sug button:active,.chip:active{transform:translateY(3px);box-shadow:inset 0 0 0 1.5px var(--b)}
+.m{max-width:min(86%,34em);padding:13px 19px;border-radius:24px;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.92) translateY(8px);opacity:0}}
+.m.a{background:var(--t);align-self:flex-start;border-bottom-left-radius:5px}.m.u{background:var(--b);color:var(--c);align-self:flex-end;border-bottom-right-radius:5px}
+.back{margin-bottom:22px}#hb{display:none}#hb .back{margin:0}
+@media(max-width:680px){main .back{display:none}.sub #hb{display:block;margin-right:auto}.sub #home,.sub #inst{display:none}}
+@media(max-width:760px){#p0 .btn.alt,#p1 p{display:none}#p0 .uni .btn{display:inline-flex}#wheel .btn{padding:12px 17px}#p0 p{font-size:16px}}
+</style>
+
+<style>
+#stage{position:relative}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#c3{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;view-transition-name:mau}::view-transition-old(mau){display:none}::view-transition-new(mau){animation:none}
+#panels{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.panel{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding:var(--head) var(--pad);width:min(54%,860px)}
+.panel p{font-size:clamp(17px,1.35vw,21px);max-width:31em;color:var(--soft)}
+.panel .btn{pointer-events:auto}
+.stretch .w{display:inline-block;white-space:nowrap}.stretch i{display:inline-block;font-style:normal;transform-origin:50% 88%;will-change:transform}
+#flat{display:none;position:absolute;right:8%;bottom:8%;height:70%}
+.no3d #flat{display:block}.no3d #c3{display:none}
+#panels button,#panels form,#panels .uni,#panels .levels{pointer-events:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.demo{display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px}.demo .m{animation:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s;transform:translateY(24px) scale(.9);opacity:0}.demo.on .m{transform:none;opacity:1}.demo .m:nth-child(2){transition-delay:.45s}.demo .m:nth-child(3){transition-delay:1s}
+#more .ic{animation:nod 1.8s infinite}@keyframes nod{50%{transform:translateY(5px)}}
+@media(max-width:760px){.panel{width:100%;justify-content:flex-start;padding-top:calc(var(--head) + 18px);gap:15px}.panel p{font-size:16.500px}h1{font-size:36px}.no3d #flat{height:42%;right:30%}.levels button{min-height:92px;border-radius:17px}.levels .st{height:46px;gap:2px}.levels .st i{height:10px}}
+@media(max-width:480px){.panel h2{font-size:31px}.demo .m{padding:10px 15px;font-size:16px}#p0 .row .btn{min-height:46px;padding:8px 16px;font-size:16px}}
+</style>
+<main id="land">
+<section id="stage"><div id="pin"><canvas id="c3" aria-hidden="true"></canvas><svg id="flat" viewBox="0 0 100 150" aria-hidden="true"><use href="#mau"/></svg></div>
+<div id="panels">
+<div class="panel" id="p0"><h1 class="stretch">Pas dans l’organigramme, mais indispensable.</h1><p>Raconte à Maurice ce qui pèse au travail. Tu repars avec une idée claire et des mots prêts à dire.</p><div class="uni" data-uni="hero"></div><div class="row"><button class="btn alt" data-go="aujourdhui">Ouvrir l’appli</button><button class="link" id="more" style="display:flex;align-items:center;gap:8px">Voir ce qu’on peut faire <svg class="ic"><use href="#i-dn"/></svg></button></div></div>
+<div class="panel" id="p1"><h2 class="stretch">Dis juste combien ça pèse.</h2><p>Un geste par jour suffit. Essaie, Maurice porte avec toi.</p><div class="levels" id="lvh"></div><button class="btn" id="keep">Garder ma journée</button></div>
+<div class="panel" id="p2"><h2 class="stretch">Raconte. Ça pèse déjà moins.</h2><div class="demo" aria-label="Exemple de conversation"><div class="m u">Ma cheffe m’a repris devant toute l’équipe.</div><div class="m a">Ça pique, surtout devant les autres. Tu veux juste en parler, ou on cherche quoi lui dire ?</div><div class="m u">Je veux bien une phrase.</div></div><button class="btn" data-go="maurice"><svg class="ic"><use href="#i-chat"/></svg>Parler à Maurice</button></div>
+<div class="panel" id="p3"><h2 class="stretch">Répète avant le vrai moment.</h2><p>Maurice joue la personne en face. Choisis une scène, elle démarre tout de suite.</p><div class="rows" id="hs" style="width:100%;max-width:540px;margin:0"></div></div>
+</div></section>
+
+<style>
+#wheel{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:center;min-height:100vh;padding:80px var(--pad);overflow:clip}
+#wheel p{margin:22px 0 28px;color:var(--soft);max-width:26em}
+#drum{position:relative;height:620px;perspective:1300px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+#drum button{position:absolute;left:0;right:0;top:50%;height:116px;margin-top:-58px;border-radius:32px;background:var(--b);color:var(--c);font-size:clamp(21px,2.5vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.1;padding:0 26px 0 34px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 9px 0 var(--edge);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#drum button:focus-visible{outline-offset:-8px;outline-color:var(--c)}
+.pn{display:flex;gap:10px}
+@media(max-width:760px){#wheel{grid-template-columns:minmax(0,1fr);gap:8px;padding-block:60px;min-height:0}#drum{height:480px}#drum button{height:92px;margin-top:-46px;border-radius:26px;padding:0 24px}}
+</style>
+<section id="wheel"><div><h2>Trouve quoi dire, tout de suite.</h2><p style="margin-bottom:14px">Fais tourner jusqu’à ta situation.</p><div class="say" style="display:block" aria-live="polite"><p id="wq" style="margin:0;color:var(--ink);font-size:clamp(18px,1.600vw,23px);min-height:4.500em"></p></div><div class="row" style="margin-top:20px"><button class="btn" id="wo">Ouvrir la fiche <svg class="ic"><use href="#i-go"/></svg></button><button class="btn alt" id="wp" aria-label="Situation précédente"><svg class="ic"><use href="#i-up"/></svg></button><button class="btn alt" id="wn" aria-label="Situation suivante"><svg class="ic"><use href="#i-dn"/></svg></button></div></div><div id="drum"></div></section>
+
+<style>
+#law,#pocket{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:center;padding:clamp(50px,7vw,110px) var(--pad)}
+#law p,#pocket p{color:var(--soft);margin:18px 0 26px;max-width:28em}#law .rows{margin:0}
+#pocket{grid-template-columns:minmax(0,7fr) minmax(0,5fr);overflow-x:clip}
+#phw{perspective:1400px;display:grid;place-items:center;padding:30px 0}
+#phone{width:300px;height:620px;border-radius:54px;background:var(--c);border:11px solid var(--ink);padding:26px 17px 12px;display:flex;flex-direction:column;gap:13px;transform-style:preserve-3d;transform:rotateY(-20deg) rotateX(7deg);box-shadow:3px 2px 0 #2d0f12,6px 4px 0 #2d0f12,9px 6px 0 #2d0f12,12px 8px 0 #2d0f12,60px 70px 80px rgba(67,25,29,.28);transition:transform .25s ease-out}
+#phone strong{font-size:23px;line-height:1.05;letter-spacing:-.03em;color:var(--b);font-weight:800}
+#phone .sc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0;transform:translateZ(50px)}#phone .sc svg{height:165px;width:120px}
+#phone .bk{width:38px;height:35px;border-radius:9px;background:var(--b);color:var(--c);font-weight:900;font-size:25px;line-height:35px;text-align:center;animation:sway 3s ease-in-out infinite}#phone .bk+.bk{animation-delay:-.4s}@keyframes sway{50%{transform:translateX(4px) rotate(4deg)}}
+#phone .lv{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;transform:translateZ(34px)}#phone .lv i{height:44px;border-radius:12px;background:var(--w);box-shadow:inset 0 0 0 1.5px var(--b),0 3px 0 var(--b)}#phone .lv i:nth-child(3){background:var(--b)}
+#phone .tx{border-radius:17px;box-shadow:inset 0 0 0 1.5px var(--b);background:var(--w);padding:11px 14px;font-size:14px;color:var(--soft);transform:translateZ(24px)}
+#phone .tb{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:9px;color:var(--b)}
+@media(max-width:760px){#law,#pocket{grid-template-columns:minmax(0,1fr)}#phw{order:2}}
+</style>
+<section id="law"><div><h2>Et tes droits, en clair.</h2><p>Des réponses courtes, avec le lien officiel à chaque fois.</p><button class="btn alt" data-go="droits">Voir tous mes droits</button></div><div class="rows" id="hl"></div></section>
+<section id="pocket"><div id="phw" aria-hidden="true"><div id="phone"><strong>Ça pèse combien aujourd’hui ?</strong><div class="sc"><div class="bk">R</div><div class="bk">N</div><svg><use href="#mau"/></svg></div><div class="lv"><i></i><i></i><i></i><i></i><i></i></div><div class="tx">Raconte ce qui se passe</div><div class="tb"><svg class="ic"><use href="#i-day"/></svg><svg class="ic"><use href="#i-chat"/></svg><svg class="ic"><use href="#i-play"/></svg><svg class="ic"><use href="#i-sos"/></svg><svg class="ic"><use href="#i-chart"/></svg></div></div></div><div><h2>Maurice tient dans ta poche.</h2><p>Une icône sur ton téléphone, et ta journée est notée en un geste. Sans compte, sans magasin d’applications.</p><button class="btn" data-open="ins">Installer Burn’Off</button></div></section>
+
+<style>
+#base{padding:clamp(60px,9vw,130px) var(--pad)}
+#base h2{max-width:14em;margin-bottom:clamp(30px,5vw,70px)}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw}.src{border-top:3px solid var(--b);padding-top:20px}
+.src h3{margin-bottom:12px;font-size:clamp(23px,2vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--b)}
+.src p{max-width:36em}
+@media(max-width:760px){.srcs{grid-template-columns:minmax(0,1fr);gap:30px}}
+#end{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:5vw;align-items:center;padding:clamp(40px,7vw,110px) var(--pad) clamp(70px,9vw,140px)}
+#end svg{width:100%;height:auto;aspect-ratio:204/199;max-width:520px;justify-self:end}
+#end .btn{margin-top:32px}
+@media(max-width:760px){#end{grid-template-columns:minmax(0,1fr)}#end svg{justify-self:start;max-width:250px;grid-row:1}}
+@media(max-width:680px){#land>footer{padding-bottom:110px}}footer{border-top:1px solid var(--line);padding:30px var(--pad) 46px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}footer p{max-width:44em}
+</style>
+<section id="base"><h2>Derrière Maurice, des méthodes qui existent.</h2><div class="srcs">
+<div class="src"><h3>Prévention du burn-out</h3><p>Les questions du Burnomètre partent des facteurs de risque décrits par l’INRS : charge de travail, peu de marge de manœuvre, manque de soutien, manque d’équité, insécurité. <a href="https://www.inrs.fr/risques/epuisement-burnout/ce-qu-il-faut-retenir.html">Lire le dossier de l’INRS</a></p></div>
+<div class="src"><h3>La méthode DESC</h3><p>Décrire, exprimer, spécifier, conclure. Quatre temps pour dire ce qui ne va pas sans attaquer, proposés par Sharon et Gordon Bower dans « Asserting Yourself » en 1976. <a href="https://www.welcometothejungle.com/fr/articles/methode-desc-s-affirmer-au-travail">Voir des exemples au travail</a></p></div>
+<div class="src"><h3>La respiration lente</h3><p>Environ six respirations par minute. Une synthèse d’essais contrôlés associe les exercices de respiration à un stress ressenti un peu plus bas. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/">Lire l’étude (en anglais)</a></p></div>
+</div></section>
+<section id="end"><div><h2 class="stretch">Alors, comment ça va aujourd’hui ?</h2><button class="btn" data-go="aujourdhui">Commencer</button></div><svg role="img" aria-label="Logo Burn’Off"><use href="#logo"/></svg></section>
+<footer><p>Burn’Off accompagne le quotidien au travail. Il ne remplace ni un médecin, ni un psychologue, ni un avocat.</p><button class="link" data-roam></button><button class="link" data-open="urg">Numéros d’urgence</button></footer>
+</main>
+
+<style>
+#app{padding-top:var(--head)}
+.view{max-width:1240px;margin:0 auto;padding:36px var(--pad) 80px}
+.view h1{font-size:clamp(32px,3.6vw,52px)}.view .lead{margin-top:12px;color:var(--soft);max-width:36em}
+.slot{position:relative}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.no3d .slot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E")}
+@media(max-width:680px){.view{padding-bottom:120px}}
+/* chat */
+.duo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4vw;padding-block:0;height:calc(100vh - var(--head));height:calc(100dvh - var(--head))}
+.chat{display:flex;flex-direction:column;height:100%;min-height:0;padding:18px 0}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:8px 4px 16px;overscroll-behavior:contain}
+.log>:first-child{margin-top:auto}
+.m.wait::after{content:"…";display:inline-block;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.25}}
+.fine{font-size:14px;color:var(--soft);margin-top:9px}
+.help{align-self:stretch;border-radius:24px;box-shadow:inset 0 0 0 3px var(--b);padding:18px 22px;background:var(--w)}.help b{display:block;font-size:20px;color:var(--b)}
+@media(max-width:760px){.duo{display:flex;flex-direction:column;gap:0;height:calc(100dvh - var(--head) - var(--tab,0px));padding-bottom:0}.duo .slot{flex:0 0 clamp(96px,20dvh,190px)}.duo .chat{flex:1;padding:4px 0 8px}.fine{font-size:13px;margin-top:6px}}
+</style>
+<style>
+.side{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:4vw;align-items:start}.side .slot{height:min(560px,70vh);position:sticky;top:90px}
+.side.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.side.flip .slot{height:calc(100vh - 130px);max-height:680px}
+@media(max-width:760px){.side,.side.flip{display:flex;flex-direction:column;align-items:stretch;gap:14px}.side .slot,.side.flip .slot{height:190px;position:relative;top:0;order:-1}.side.flip .slot{height:236px}.view{padding-top:18px}}
+#today{display:grid;gap:20px}#today h1{font-size:clamp(29px,3.200vw,46px)}
+#after{background:var(--t);border-radius:24px 24px 24px 5px;padding:15px 19px;max-width:640px;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}#after .sug{margin-top:11px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:640px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:98px;padding:14px;border-radius:21px;font-weight:600;line-height:1.15}.tile .ic{width:27px;height:27px}
+#week{display:flex;align-items:flex-end;gap:16px;max-width:640px;width:100%;padding:4px 0}#week .wb{flex:0 1 252px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;height:50px;align-items:end}#week .wb i{background:var(--b);border-radius:7px;min-height:5px}#week .wb i.no{background:var(--line)}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:84px}#week .wb{grid-template-columns:repeat(7,1fr);width:150px;gap:5px}}
+</style>
+<main id="app" hidden>
+<section class="view" id="v-aujourdhui" hidden><div class="side flip"><div class="slot" data-pose="load"></div><div id="today"><h1 id="hi"></h1><div class="levels" id="lvd"></div><div id="after" hidden></div><div class="uni" data-uni="day"></div><div class="tiles"><button class="key tile" data-go="entrainement"><svg class="ic"><use href="#i-play"/></svg>Répéter une scène</button><button class="key tile" data-go="sos"><svg class="ic"><use href="#i-sos"/></svg>Trouver quoi dire</button><button class="key tile" data-open="br"><svg class="ic"><use href="#i-air"/></svg>Souffler une minute</button><button class="key tile" data-go="droits"><svg class="ic"><use href="#i-law"/></svg>Vérifier mes droits</button><button class="key tile" data-open="bag"><svg class="ic"><use href="#i-pap"/></svg>Jeter ce qui pèse</button><button class="key tile" data-open="mot"><svg class="ic"><use href="#i-mot"/></svg>Le petit mot du jour</button></div><button id="week" data-go="suivi"></button><p class="fine" style="margin:0">Ta journée reste sur cet appareil. <button class="link" data-roam style="min-height:0;font-size:inherit;margin-right:12px"></button><button class="link" id="again" style="min-height:0;font-size:inherit">Revoir le tuto</button></p></div></div></section>
+
+<section class="view duo" id="v-maurice" hidden><h1 class="sr">Parler à Maurice</h1><div class="slot" data-pose="listen"></div>
+<div class="chat"><div class="log" id="log" aria-live="polite"></div><form class="ask" id="ask"><label class="sr" for="say">Écrire à Maurice</label><textarea id="say" rows="1" placeholder="Raconte à Maurice"></textarea><button class="btn">Envoyer</button></form><p class="fine" id="fine">Tes messages sont lus par une IA et ne sont pas enregistrés par Burn’Off. Évite les vrais noms.</p></div></section>
+
+<style>
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--t);border-radius:18px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:8px 16px;border-radius:14px;font-weight:500}.seg button[aria-pressed=true]{background:var(--b);color:var(--c)}
+.topline{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.field{display:block;width:100%;border:0;border-radius:18px;background:var(--w);box-shadow:inset 0 0 0 1.5px var(--b);padding:14px 18px;font-size:17px}
+label.t{display:block;font-weight:600;margin:20px 0 8px}
+#scene .chat{height:auto}#scene .log{min-height:190px;max-height:min(520px,56vh)}
+.goal{margin:16px 0 6px;font-size:18px}
+.deb{margin-top:20px;border-top:2px solid var(--b);padding-top:20px}.deb h3{font-size:20px;margin:16px 0 4px;color:var(--b)}.deb ul{margin:0;padding-left:20px}
+.say{display:flex;gap:14px;justify-content:space-between;align-items:center;background:var(--t);border-radius:24px 24px 24px 5px;padding:15px 20px;margin-top:10px}.say p{font-weight:500}
+@media(max-width:560px){.say{display:block}.say .btn{margin-top:10px}}
+</style>
+<section class="view" id="v-entrainement" hidden>
+<div class="side" id="pick"><div><h1>Répète avant le vrai moment</h1><p class="lead">Maurice joue l’autre personne. Tu peux te tromper, recommencer et t’arrêter quand tu veux.</p><div class="rows" id="sits"></div>
+<form id="own"><label class="t" for="ownt">Ta propre situation</label><div class="ask"><textarea id="ownt" rows="1" placeholder="Mon associé annule tout à la dernière minute"></textarea><button class="btn">Jouer</button></div></form>
+<p style="margin-top:26px"><button class="btn alt" data-go="entrainement-phrase">Préparer une phrase en 4 temps</button></p></div><div class="slot" data-pose="explain"></div></div>
+<div id="scene" hidden></div><div id="desc" hidden></div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}.tabs .field{flex:1 1 220px;width:auto;min-height:52px}
+.fi{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 5vw;margin-top:26px}
+.fi h2{font-size:25px;margin:26px 0 10px;letter-spacing:-.02em}.fi ol,.fi ul{margin:0;padding-left:22px}.fi li{padding:5px 0}.fi li::marker{color:var(--b);font-weight:700}
+@media(max-width:899px){.fi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-sos" hidden><div id="slist"><div class="side"><div><h1>Fiches SOS</h1><p class="lead">Quoi faire maintenant, quoi dire et quoi éviter.</p><div class="tabs"><div class="seg" id="cats"></div><input class="field" id="q" type="search" placeholder="Chercher : manager, hurle, non…" aria-label="Chercher une fiche"></div><div class="rows" id="fl"></div><p style="margin-top:26px"><button class="btn alt" data-open="br">Souffler une minute</button></p></div><div class="slot" data-pose="point"></div></div></div><article id="fiche" hidden></article></section>
+
+<style>
+.big{font-size:clamp(30px,3.4vw,48px);font-weight:800;letter-spacing:-.03em;color:var(--b);line-height:1.05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chip[aria-pressed=true]{background:var(--b);color:var(--c);box-shadow:0 1px 0 var(--edge);transform:translateY(2px)}
+#hist{border-top:2px solid var(--b);margin-top:50px;padding-top:26px}#hist h2{font-size:30px}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(3px,.8vw,10px);height:190px;margin:22px 0 6px;align-items:end;border-bottom:2px solid var(--b)}
+.bars button{height:100%;display:flex;align-items:flex-end;border-radius:9px 9px 0 0}.bars button:hover{background:var(--t)}.bars i{display:block;width:100%;background:var(--b);border-radius:9px 9px 0 0;min-height:5px;transition:height .5s cubic-bezier(.3,1.4,.5,1)}.bars i.no{background:var(--line)}.bars [aria-pressed=true]{background:var(--t);box-shadow:inset 0 0 0 2px var(--b)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(3px,.8vw,10px);font-size:13px;text-align:center;color:var(--soft)}
+.note{background:var(--t);border-radius:24px;padding:18px 22px;margin-top:20px}
+
+</style>
+<section class="view" id="v-suivi" hidden><div class="side flip"><div class="slot" data-pose="load"></div><div><h1>Le Burnomètre</h1><p class="lead" id="sday"></p><div class="levels" id="lvs" style="margin-top:20px"></div><p id="lvt" style="margin-top:14px;color:var(--soft);min-height:1.500em" aria-live="polite"></p><label class="t">Ce qui pèse le plus</label><div class="chips" id="why"></div><label class="t" for="nt">Un mot sur ta journée</label><input class="field" id="nt" maxlength="160" placeholder="Facultatif"><p class="fine" id="svd">Tout s’enregistre seul, uniquement sur cet appareil. Ce repère personnel ne pose aucun diagnostic.</p></div></div>
+<div id="hist"></div></section>
+
+<style>
+#rt{display:grid;gap:13px;margin-top:24px}#rt details{background:var(--w);border-radius:21px;box-shadow:inset 0 0 0 2px var(--b),0 5px 0 var(--b)}
+#rt summary{list-style:none;cursor:pointer;padding:17px 20px;font-size:clamp(18px,1.5vw,21px);font-weight:600;color:var(--b);display:flex;justify-content:space-between;align-items:center;gap:16px;line-height:1.2;border-radius:21px}#rt summary:hover{background:var(--t)}
+#rt summary::-webkit-details-marker{display:none}#rt summary .ic{transition:transform .3s}#rt [open] summary .ic{transform:rotate(180deg)}
+#rt details p{padding:0 20px 14px;max-width:40em}
+</style>
+<section class="view" id="v-droits" hidden><div class="side"><div><h1>Mes droits au travail</h1><p class="lead">Des repères pour les salariés du privé en France. Ta convention collective peut prévoir autre chose.</p><div id="rt"></div><p class="fine">Sources officielles consultées en décembre 2026. Pour ta situation : 0 806 000 126, renseignement en droit du travail.</p></div><div class="slot" data-pose="explain"></div></div></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:32px;background:var(--c);color:var(--ink);padding:30px;width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto}
+dialog::backdrop{background:rgba(67,25,29,.55)}
+dialog h2{font-size:34px;margin-bottom:12px}
+.num{display:grid;grid-template-columns:122px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line);align-items:center}.num a{font-size:31px;font-weight:800;text-decoration:none;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+#br{text-align:center}#bc{width:min(340px,100%);aspect-ratio:1;display:block;margin:0 auto}
+#tour{position:fixed;inset:0;z-index:50}
+#hole{position:fixed;border-radius:24px;box-shadow:0 0 0 200vmax rgba(67,25,29,.62);transition:all .45s cubic-bezier(.4,1.2,.5,1)}
+#tip{position:fixed;width:min(360px,calc(100vw - 28px));background:var(--c);border-radius:28px;padding:22px 24px;transition:all .45s cubic-bezier(.4,1.2,.5,1)}
+#tip h3{font-size:23px;line-height:1.12;color:var(--b);letter-spacing:-.02em;margin-bottom:6px;padding-right:64px}#tip svg{position:absolute;right:16px;top:-34px;width:62px;height:93px}
+#tip footer{border:0;padding:16px 0 0;align-items:center;flex-wrap:nowrap}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--c);padding:12px 22px;border-radius:16px;z-index:60;white-space:nowrap}
+</style>
+<dialog id="urg" aria-labelledby="ut"><h2 id="ut">Besoin d’aide tout de suite</h2><p>Ces numéros sont gratuits. Si quelqu’un te menace, mets-toi d’abord à l’abri.</p>
+<div style="margin:18px 0"><div class="num"><a href="tel:3114">3114</a><p>Idées suicidaires, détresse. Écoute 24 h/24.</p></div><div class="num"><a href="tel:15">15</a><p>Urgence médicale, SAMU.</p></div><div class="num"><a href="tel:17">17</a><p>Danger, agression, menace. Le 112 marche aussi.</p></div><div class="num"><a href="tel:114">114</a><p>Par SMS, si tu ne peux pas parler ou entendre.</p></div><div class="num"><a href="tel:3919">3919</a><p>Violences sexistes et sexuelles.</p></div><div class="num"><a href="tel:116006">116 006</a><p>Aide aux victimes, de 9 h à 20 h.</p></div></div><form method="dialog"><button class="btn">Fermer</button></form></dialog>
+<dialog id="ins" aria-labelledby="it"><h2 id="it">Installer Burn’Off</h2><p id="inow" hidden style="margin-bottom:14px"><button class="btn" id="igo">Installer maintenant</button></p><div class="seg" id="iseg"></div><ol id="isteps" style="padding-left:22px;line-height:1.900"></ol><p class="fine" id="iwarn" hidden>Ici, c’est un aperçu. L’installation fonctionnera quand Burn’Off sera en ligne à sa propre adresse.</p><form method="dialog" style="margin-top:18px"><button class="btn alt">Fermer</button></form></dialog>
+<dialog id="br" aria-labelledby="bt"><h2 id="bt">Souffle avec Maurice</h2><canvas id="bc" width="680" height="680" aria-hidden="true"></canvas><p class="big" id="bw" aria-live="off">Inspire</p><p class="fine" id="bs"></p><p class="fine">Si la tête te tourne, reprends ta respiration habituelle.</p><form method="dialog" style="margin-top:18px"><button class="btn alt">Arrêter</button></form></dialog>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tt"><div id="hole"></div><div id="tip"><svg aria-hidden="true"><use href="#mau"/></svg><h3 id="tt"></h3><p id="tx"></p><footer><button class="link" id="tskip">Passer</button><button class="btn s" id="tnext">Suivant</button></footer></div></div>
+<dialog id="bag" aria-label="Jeter ce qui pèse"></dialog><dialog id="mot" aria-label="Le petit mot de Maurice"></dialog>
+<div id="toast" role="status" hidden></div>
+<style>
+/* ---------- VERSION NATURE (page Test) ---------- */
+html.nature{--b:#2c7738;--edge:#174a22;--ink:#16331e;--c:#f6fbef;--w:#fffffb;--t:#dff0cd;--line:#bcd9a8;--soft:#3d5e46;--bub:#cfeaff;--sky:#3f9fe6;--sun:#ffd34d;background:#8fc6f2;scrollbar-width:none}
+.nature body{background:none}.nature::-webkit-scrollbar{display:none}
+.nature #c3{z-index:1;view-transition-name:none}
+.nature .btn:hover{background:#358a43}.nature .btn.alt:hover,.nature .key:hover{background:var(--t)}
+.nature #bar{background:none;border:0}.nature #nav,.nature #inst,.nature #hb{display:none!important}.nature #home{display:block!important;margin-right:auto;background:var(--c);border-radius:20px;padding:6px}.nature #home svg{width:50px;height:49px}
+#nat{position:relative;z-index:5;height:1000vh}
+#npin{position:fixed;inset:0;pointer-events:none}#npin>*{pointer-events:auto}
+#white{position:absolute;inset:0;background:#fffdf0;opacity:0;pointer-events:none!important}
+.np{position:absolute;left:max(3vw,16px);top:calc(var(--head) + 14px);bottom:112px;width:min(560px,46vw);display:flex;flex-direction:column;justify-content:safe center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s,transform .6s cubic-bezier(.3,1.2,.5,1),visibility 0s .45s;pointer-events:none!important}
+.np.on{opacity:1;visibility:visible;transform:none;transition-delay:.1s,.1s,0s}.np.on>*{pointer-events:auto}
+.np h1,.np h2{font-size:clamp(26px,2.700vw,40px)}
+.bx{background:var(--c);border-radius:32px;padding:24px;box-shadow:0 24px 60px rgba(20,50,20,.28);max-height:100%;overflow:auto;overscroll-behavior:contain}
+.bx p.lead{margin:8px 0 14px;color:var(--soft)}
+#nb{position:absolute;left:0;top:0;max-width:270px;background:var(--c);color:var(--ink);font-weight:500;line-height:1.35;padding:13px 18px;border-radius:23px 23px 23px 5px;box-shadow:0 12px 30px rgba(20,50,20,.22);transition:opacity .4s;pointer-events:none!important}
+#nm{position:absolute;right:max(3vw,16px);top:calc(var(--head) + 18px);text-align:right;color:#fff;text-shadow:0 2px 14px rgba(20,30,10,.55);font-weight:800;letter-spacing:-.03em;font-size:clamp(24px,2.600vw,38px);line-height:1;pointer-events:none!important}#nm span{display:block;font-size:17px;font-weight:600;letter-spacing:0;margin-top:7px}
+/* plan de la maison */
+#plan{position:absolute;width:max-content;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;background:var(--c);border-radius:22px;padding:6px;box-shadow:0 14px 40px rgba(20,50,20,.3);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+#plan button{position:relative;flex:none;min-width:104px;min-height:58px;padding:7px 12px;text-align:center;font-weight:600;line-height:1.15;border-radius:17px;transition:background .25s}
+#plan button+button{margin-left:9px}#plan button+button::before{content:"";position:absolute;left:-8px;top:14px;bottom:14px;border-left:3px dotted var(--b);opacity:.55}
+#plan small{display:block;font-size:13px;font-weight:400;color:var(--soft)}#plan button:hover{background:var(--t)}#plan [aria-current]{background:var(--b);color:var(--c)}#plan [aria-current] small{color:var(--t)}
+#load{position:absolute;inset:0;background:var(--c);display:grid;place-content:center;justify-items:center;gap:18px;z-index:9;transition:opacity .7s}#load svg{width:150px;height:147px}#load i{display:block;width:220px;height:12px;border-radius:9px;background:var(--t);overflow:hidden}#load i::after{content:"";display:block;height:100%;width:var(--k,4%);background:var(--b);border-radius:9px;transition:width .3s}
+#nat,#nat .np>*,#nat .np button{touch-action:pan-y}#nat .shelf,#nat .shelf button,#nat .seg,#nat .seg button{touch-action:auto}
+#ntl{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:21}#ntl button{display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:16px;background:var(--c);font-weight:600;box-shadow:0 6px 18px rgba(20,50,20,.2);transition:background .2s}#ntl button:hover{background:var(--t)}#ntl .ic{width:21px;height:21px;color:var(--b)}#ntl [aria-pressed=true]{background:var(--b);color:var(--c)}#ntl [aria-pressed=true] .ic{color:inherit}
+.hot{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}.hot.on{opacity:1;visibility:visible;transition-delay:0s}
+.hot::before{content:"";width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.42),0 3px 12px rgba(20,30,10,.45);transition:transform .25s cubic-bezier(.3,1.7,.5,1)}.hot:hover::before,.hot:focus-visible::before{transform:scale(1.35)}.hot.vu::before{background:var(--sun)}.hot::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid #fff;animation:onde 2.600s ease-out infinite}.hot.vu::after{display:none}@keyframes onde{from{transform:scale(.5);opacity:.9}70%,to{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hot::after{animation:none}}
+#n2 .sac{background:var(--c);border-radius:32px;padding:24px;box-shadow:0 24px 60px rgba(20,50,20,.28)}#n2.brule .chat{display:none}
+.pap{margin:4px 0 20px;background:#fffef6;border-radius:4px;box-shadow:0 12px 26px rgba(40,30,10,.24);transform:rotate(-.8deg);transform-origin:50% 60%}.pap textarea{display:block;width:100%;height:190px;border:0;background:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);line-height:34px;padding:0 18px;font-size:18px;resize:none;outline:0;color:var(--ink)}.pap:focus-within{outline:3px solid var(--b);outline-offset:3px}
+#n2 .sac{transition:background .4s,box-shadow .4s}#n2 .part{background:transparent;box-shadow:none}.part>:not(.pap){opacity:0;transition:opacity .3s;pointer-events:none}.pap.feu{outline:0;animation:froisse .72s cubic-bezier(.5,0,.8,.6) forwards,fondu .08s .66s forwards}.pap.jet{outline:0;animation:froisse .72s cubic-bezier(.5,0,.8,.6) forwards,lance .7s .72s cubic-bezier(.35,-.5,.8,.7) forwards}
+@keyframes froisse{35%{transform:rotate(3deg) scale(.86,.7) skewX(5deg);border-radius:18% 9% 24% 12%}65%{transform:rotate(-9deg) scale(.45,.5) skewY(-8deg);border-radius:38% 45% 30% 48%}to{transform:rotate(24deg) scale(.13,.32);border-radius:46% 52% 44% 56%}}
+@keyframes fondu{to{opacity:0}}@keyframes lance{to{transform:translateY(105%) rotate(300deg) scale(.05,.13);border-radius:50%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.pap.feu,.pap.jet{animation:none;opacity:0}}
+.sac .lead{margin:6px 0 16px}.fini .lead{margin-bottom:22px}.mot{margin:18px 0 14px}.mot p{font-size:25px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+@media(max-width:760px){#ntl{left:16px;top:calc(var(--head) + 8px);transform:none;flex-direction:column}#ntl button{width:46px;padding:0;justify-content:center;border-radius:15px;position:relative}#ntl span{display:none}#ntl #secb span{display:block;position:absolute;right:-7px;top:-6px;background:var(--b);color:var(--c);font-size:12px;line-height:1;padding:4px 6px;border-radius:9px}.pap textarea{height:136px}#n2 .sac{padding:18px}.mot p{font-size:22px}}
+/* jardin d’arrivée */
+#enter{white-space:nowrap}#n0{left:50%;right:auto;top:auto;bottom:96px;width:auto;translate:-50%}#n0 .bx{display:flex;align-items:center;gap:22px;padding:15px 17px 18px 26px;border-radius:26px}#n0 h1{font-size:clamp(20px,1.900vw,28px);white-space:nowrap}
+/* entrée : le miroir */
+#n1 .bx{border:13px solid #8a5a2c;border-radius:20px;background:rgba(247,252,241,.93);box-shadow:inset 0 0 0 3px #5f3c1a,0 24px 60px rgba(40,25,5,.4)}#n1 .rows{margin-top:14px;gap:12px}#n1 .rows>button{padding:12px 17px}#n1 .chat{height:auto;padding:0}#n1 .log{min-height:140px;max-height:34vh}#n1 .goal{margin:8px 0}
+/* salon */
+#n2 .chat{background:var(--c);border-radius:32px;padding:16px 18px;height:min(560px,100%);box-shadow:0 24px 60px rgba(20,50,20,.28)}
+/* cuisine : les post-it */
+#n3 .levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:470px}
+#n3 .levels button{min-height:138px;border-radius:3px;color:#33301c;font-size:20px;box-shadow:0 12px 20px rgba(50,40,10,.28);background:#ffe98a;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;position:relative}
+#n3 .levels button::before{content:"";position:absolute;top:-9px;left:50%;width:21px;height:21px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7cc487,#2c7738 65%)}
+#n3 .levels button:nth-child(1){background:#c9ecb1;transform:rotate(-3deg)}#n3 .levels button:nth-child(2){transform:rotate(2deg)}#n3 .levels button:nth-child(3){background:#bfe3fb;transform:rotate(-1.500deg)}#n3 .levels button:nth-child(4){background:#ffd3bd;transform:rotate(2.500deg)}#n3 .levels button:nth-child(5){background:#f7c4d2;transform:rotate(-2deg)}
+#n3 .levels button:hover{transform:rotate(0) translateY(-5px)}#n3 .levels [aria-pressed=true]{transform:rotate(0) scale(1.07)!important;box-shadow:0 0 0 4px var(--b),0 18px 26px rgba(50,40,10,.32)}
+#n3 h2{background:var(--c);align-self:flex-start;padding:12px 20px;border-radius:22px;margin-bottom:26px}#n3 #nafter{background:var(--c);border-radius:22px;padding:14px 18px;margin-top:24px;max-width:470px}#n3 .sug{margin-top:9px}
+/* bibliothèque : les livres */
+.shelf{align-self:flex-start;max-width:100%;display:flex;align-items:flex-end;gap:5px;padding:18px 14px 0;border-bottom:16px solid #7a5230;background:linear-gradient(#4b3019,#5d3c20);border-radius:18px 18px 6px 6px;overflow-x:auto;box-shadow:0 20px 50px rgba(30,20,5,.45)}
+.shelf button{flex:0 0 74px;height:286px;border-radius:6px 6px 2px 2px;color:#fdf8e6;font-weight:600;font-size:16px;line-height:1.15;writing-mode:vertical-rl;transform:rotate(180deg);padding:20px 8px;text-align:left;box-shadow:inset 7px 0 9px rgba(255,255,255,.16),inset -7px 0 11px rgba(0,0,0,.28);transition:translate .35s cubic-bezier(.3,1.5,.5,1)}
+.shelf button:nth-child(4n+1){background:#2e6b3a}.shelf button:nth-child(4n+2){background:#efe3c4;color:#3c2d14;height:262px}.shelf button:nth-child(4n+3){background:#8a4f2a;height:274px}.shelf button:nth-child(4n){background:#1f4a4a;height:252px}
+.shelf button:hover,.shelf button:focus-visible{translate:0 -16px}
+#n4 .seg{background:var(--c);margin-bottom:14px;align-self:flex-start}.book{border-radius:12px 26px 26px 12px;background:#fffdf3;border-left:15px solid #2e6b3a}.book h3{font-size:20px;color:var(--b);margin:18px 0 6px}.book ol,.book ul{margin:0;padding-left:21px}.book li{padding:3px 0}.np .say{padding:12px 16px}
+/* bureau : les feuilles */
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}.sheets button,.sheet{background:#fffef8;border-radius:4px;box-shadow:0 12px 24px rgba(40,30,10,.3);padding:18px 18px 20px;font-weight:600;line-height:1.22;color:var(--ink);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.sheets button{min-height:104px;border-top:9px solid var(--b)}.sheets button:nth-child(odd){transform:rotate(-1.600deg)}.sheets button:nth-child(3n){transform:rotate(1.700deg)}.sheets button:hover{transform:translateY(-6px)}
+#n5 h2{background:var(--c);align-self:flex-start;padding:12px 20px;border-radius:22px}.sheet{padding:30px;font-weight:400;font-size:18px;margin-top:16px}.sheet h3{font-size:25px;line-height:1.12;color:var(--b);margin-bottom:12px}.sheet p+p{margin-top:12px}
+/* jardin : une fleur par jour */
+#n6 .bx{padding-bottom:20px}.bed{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;height:178px;margin:10px 0 0;border-bottom:13px solid #6b4a2a;border-radius:0 0 14px 14px;background:linear-gradient(transparent 82%,#9fcf72)}
+.bed button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-radius:12px 12px 0 0}.bed button:hover,.bed [aria-pressed=true]{background:rgba(63,159,230,.16)}.bed svg{width:100%;height:150px;overflow:visible}.bed g{transform-origin:50% 100%;animation:sway2 4.500s ease-in-out infinite}.bed button:nth-child(3n) g{animation-delay:-1.500s}.bed button:nth-child(3n+1) g{animation-delay:-3s}@keyframes sway2{50%{transform:rotate(3deg)}}
+#n6 .days{margin:5px 0 14px}#n6 .levels button{min-height:80px;border-radius:17px}#n6 .levels .st{height:34px;gap:2px}#n6 .levels .st i{width:18px;height:7px}
+@media(max-width:760px){.np{left:10px;right:10px;width:auto;top:auto;bottom:94px;max-height:56vh;max-height:56dvh}.np h1,.np h2{font-size:25px}.bx{padding:18px}#n1 .bx{border-width:9px}#nb{max-width:190px;font-size:15px;padding:10px 14px}#nm{font-size:24px;top:calc(var(--head) + 4px)}#plan{left:10px;right:10px;width:auto;transform:none;justify-content:flex-start}#plan button{min-width:88px}
+#n0{right:auto;left:50%;bottom:100px}#n0 .bx{justify-content:space-between;gap:12px;padding-left:20px}#n0 h1{white-space:normal;font-size:20px}#n2 .chat{height:50dvh}#n3 .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}#n3 .levels button{min-height:94px;font-size:14px}#n3 .levels .st{height:36px;gap:2px}#n3 .levels .st i{width:20px;height:7px}#n3 h2{margin-bottom:18px}#n3 #nafter{margin-top:14px}.shelf button{height:190px;font-size:14px;flex-basis:46px}.shelf button:nth-child(n){height:190px}.sheets{gap:10px;overflow:auto;padding:4px}.sheets button{min-height:80px;padding:12px;font-size:15px}.sheet{overflow:auto;padding:22px;font-size:17px}.bed{height:130px}.bed svg{height:104px}#enter{padding-inline:20px}}
+</style>
+<main id="nat" hidden><div id="npin"><div id="white"></div><div id="nb" role="status"></div><div id="nm"></div><div id="hots"></div><div id="ntl"><button id="ambb"><svg class="ic"><use href="#i-sol"/></svg><span>Jour</span></button><button id="sonb" aria-pressed="false"><svg class="ic"><use href="#i-son"/></svg><span>Son</span></button><button id="secb"><svg class="ic"><use href="#i-fl"/></svg><span></span></button></div>
+<section class="np" id="n0"><h1 class="sr">Burn’Off, la maison de Maurice</h1><button class="btn" id="enter">Pousser la porte <svg class="ic"><use href="#i-go"/></svg></button></section>
+<section class="np" id="n1"><div class="bx" id="mir"></div></section><section class="np" id="n2"></section>
+<section class="np" id="n3"><h2>Ça pèse combien aujourd’hui ?</h2><div class="levels" id="nlv"></div><div id="nafter" hidden></div></section>
+<section class="np" id="n4"></section><section class="np" id="n5"></section><section class="np" id="n6"><div class="bx"><h2>Ton jardin des 14 jours</h2><p class="lead" id="nday"></p><div class="bed" id="bed"></div><div class="days" id="bedd"></div><div class="levels" id="nl6"></div></div></section>
+<nav id="plan" aria-label="Plan de la maison"></nav><div id="load"><svg aria-hidden="true"><use href="#logo"/></svg><i></i><span class="sr" role="status">La maison arrive</span></div></div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
