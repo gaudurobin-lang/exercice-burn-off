@@ -1,6 +1,8 @@
-# Burn'Off avec Maurice
+# Exercice Burn'Off
 
-Maquette web, et base de la future application. Maurice, un bonhomme bâton en 3D, aide quand le travail pèse.
+**[Voir le site](https://gaudurobin-lang.github.io/exercice-burn-off/)**
+
+Exercice : une maquette web pour montrer des idées, pas le site officiel de Burn'Off. Maurice, un bonhomme bâton en 3D, aide quand le travail pèse.
 
 Deux univers, les mêmes outils :
 
