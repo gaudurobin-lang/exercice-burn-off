@@ -11,7 +11,7 @@ sc.add(new T.HemisphereLight(0xffffff,0xe9c9bf,.78));
 const sun=new T.DirectionalLight(0xfff6ee,.62);sun.position.set(-4,9,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=7;sun.shadow.bias=-.0012;sun.shadow.normalBias=.03;
 Object.assign(sun.shadow.camera,{left:-7,right:7,top:8,bottom:-3,near:1,far:26});sc.add(sun);
 const mat=(c,r=.6)=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r});
-const skin=mat('#fffaf3',.7),ink=mat('#43191d',.55),red=mat('#914347',.5),pink=mat('#fbdccf',.6);
+const skin=mat('#fffaf3',.7),ink=mat('#43191d',.55),red=new T.MeshPhysicalMaterial({color:new T.Color('#a2323d').convertSRGBToLinear(),roughness:.34,clearcoat:1,clearcoatRoughness:.16}),pink=mat('#fbdccf',.6);
 const add=(g,m,p,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
 const floor=new T.Mesh(new T.PlaneGeometry(60,40),new T.ShadowMaterial({opacity:.16,color:0x5a2226}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;G.add(floor);sc.add(sun.target);
 // Lettres du logo, gonflées
@@ -229,6 +229,7 @@ function frame(t,dt){now=t;if(hs){hs.frame(t,dt);return}place();brain(dt);
    o.scale.setScalar(.78);o.position.set([.08,-.07,.05,0][n]+sw*(l+1),u.b+.38+l*.75+u.d*u.d*5,0);o.rotation.set(0,Math.sin(n*2)*.16,[.08,-.06,.07,-.03][n]-sw)})
  }
  extras(dt,t);for(const o of LET){const u=o.userData;if(u.j!=null){const a=(t-u.j)/.55;if(a>0&&a<1){o.position.y+=Math.sin(a*Math.PI)*.6;o.rotation.y+=a*Math.PI*2}}}
+ core.decor?.(t,dt,{on:mode=='stage'&&raw<4.2,sp,poids:nQ,souris:CALM?null:mouse,px,w,h,nar});
  R.render(sc,cam)}
 function extras(dt,t){const q=CALM?1:1-Math.exp(-dt*12);hat.scale.setScalar(Math.max(.001,lerp(hat.scale.x,paille&&worn!='cap'?1:0,q)));hat.visible=hat.scale.x>.02;for(const k in WEAR){const o=WEAR[k];o.scale.setScalar(Math.max(.001,lerp(o.scale.x,worn==k?1:0,q)));o.visible=o.scale.x>.02}for(const k of['mug','book','paper'])WEAR[k].rotation.z=-(AR[0].rotation.z+AR[1].rotation.z+torso.rotation.z);
  for(const o of dots){const u=o.userData;if(u.l<=0)continue;u.l-=dt*.75;u.v.y-=9*dt;o.position.addScaledVector(u.v,dt);if(o.position.y<.07&&(att||A.gnd)){o.position.y=.07;u.v.y*=-.45;u.v.x*=.7;u.v.z*=.7}o.scale.setScalar(Math.max(.001,Math.min(1,u.l*3)));o.visible=u.l>0}}
@@ -274,9 +275,9 @@ function mount(el,pose){const m=pose?'slot':'stage',same=slot===el&&m==mode;mode
 document.body.appendChild(cv);size();requestAnimationFrame(loop);
 const come=()=>{if(hs)return;if(gen&&homeR()&&(!att||Math.abs(ST.x)>.2)){place1=true;restart()}};
 // Prise pour la maison nature : elle emprunte Maurice et le moteur de rendu
-const core={T,R,G,P,LET,bub,skin,ink,mat,add,tex,cv,ST,A,floor,head,get mouse(){return mouse},get wh(){return[w,h]},face1,
+const core={T,R,G,P,W,sc,red,pink,LET,bub,skin,ink,mat,add,tex,cv,ST,A,floor,head,get mouse(){return mouse},get wh(){return[w,h]},face1,
  pose(t,dt,o){att=true;clearA();resetST();A.ph=o.ph;ST.wk=o.wk;ST.yaw=o.yaw;want={...Z,...PO[talking?'talk':o.pose]};fx=o.fx||'normal';Object.assign(cur,mix(cur,want,1-Math.exp(-dt*6)));body(t);extras(dt,t)},
- take(h){release();gen=null;hs=h;lad.g.visible=false;floor.visible=false},give(){hs=null;sc.add(G);floor.visible=true;place1=false;wasStage=null;gen=null}};
+ take(h){release();gen=null;hs=h;lad.g.visible=false;floor.visible=false;core.cache?.()},give(){hs=null;sc.add(G);floor.visible=true;place1=false;wasStage=null;gen=null}};
 return{ok:true,core,mount,pose(p){think=p=='think';if(!think&&p!='listen')slotPose=p;if(think)come();need=true},load(v){if(v!=load)come();load=v;need=true},talk(b){talking=b;need=true},hop(){idleFx=['ravi',now+2.2]},burst(){},wear(k){worn=k||'';need=true},hat(b){paille=!!b;need=true},angry(b){mad=!!b;need=true},stageN(n){nS=n;need=true},scroll(v){raw=v;sp=cl(v,0,3)},
 stay(b){hold=b;if(b)come()},roam(b){if(CALM)return;free=b;if(!b){restart()}},
 act(k){release();resetST();gen=(function*(){if(onStage()&&LOGO[k]){yield*LOGO[k]();yield*wait(99)}yield*enter();const r=yield*ACTS[k]();if(r===false)console.log('rien pour',k);yield*wait(99)})();wasStage=onStage()},get state(){return{fx,lad:Math.round(lad.h),sx:ST.x,att,x:A.x,y:A.y,pose:A.pose,on:A.on?.className,carry:carried.el?.textContent}},

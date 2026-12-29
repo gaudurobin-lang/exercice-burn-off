@@ -6,8 +6,8 @@ Exercice : une maquette web pour montrer des idées, pas le site officiel de Bur
 
 Deux univers, les mêmes outils :
 
-- **Bordeaux** : l'accueil et l'application de tous les jours.
-- **Nature** (bouton « Test ») : une maison à visiter, une pièce par outil, trois lumières, une surprise cachée par pièce.
+- **Couleurs** : l'accueil et l'application de tous les jours. La couleur dit le poids, de bleu ciel (« Léger ») à rouge (« C'est trop »).
+- **Nature** (bouton « La maison ») : une maison à visiter, une pièce par outil, trois lumières, une surprise cachée par pièce.
 
 ## Lancer
 
@@ -17,6 +17,8 @@ Il faut Node 22 ou plus récent.
 npm install
 npm start
 ```
+
+`npm run apercu` crée `apercu.html`, tout le site dans un seul fichier à ouvrir d'un double-clic.
 
 `npm run build` crée le dossier `www/` : un site complet, installable et utilisable hors ligne. Il peut être déposé chez n'importe quel hébergeur en HTTPS.
 
@@ -28,6 +30,9 @@ npm start
 | `src/page.html` | Structure et styles |
 | `src/maurice.js` | Maurice en 3D, sa marche, ses expressions |
 | `src/app.js` | Les outils et la navigation |
+| `src/couleurs.css` | Les couleurs et le nouveau style, par-dessus `page.html` |
+| `src/batons.js` | Les bâtonnets 3D : soleil, pluie, confettis, arche |
+| `src/mouvement.js` | Défilement doux (Lenis) et animations (GSAP) |
 | `src/maison.js` | La maison nature |
 | `src/vivant.js` | Son, papier à jeter, petit mot, vibrations |
 | `public/` | Photos, icônes, police, three.js, fonctionnement hors ligne |

@@ -1,0 +1,58 @@
+/* ---------- LA COULEUR DIT LE POIDS ----------
+   Le bordeaux et le blanc cassé restent la marque. Autour, cinq couleurs vont de « Léger » à « C’est trop ».
+   Tout est limité à :not(.nature) : la maison garde ses propres couleurs. */
+:root{--n0:#a5dbf7;--n1:#c6ea8e;--n2:#ffd257;--n3:#ffa05f;--n4:#ff7a66;--rose:#ffadc8;--fond:#ffd257}
+html:not(.nature){--head:calc(88px + env(safe-area-inset-top,0px));--soft:#5c2a2f;--line:rgba(67,25,29,.2);background:var(--fond);scroll-padding-top:104px}
+html:not(.nature) body{background:none}
+html:not(.nature) :is(h1,h2){color:var(--ink);font-weight:900}
+html:not(.nature) .link{color:var(--ink)}
+html:not(.nature) h1{letter-spacing:-.04em;line-height:.97}
+#p0 h1{font-size:clamp(39px,5.2vw,88px)}
+
+/* Barre flottante */
+html:not(.nature) #bar{inset:calc(10px + env(safe-area-inset-top,0px)) max(1.4vw,10px) auto;height:66px;padding:0 10px 0 14px;border:0;border-radius:24px;box-shadow:0 5px 0 rgba(67,25,29,.16)}
+html:not(.nature) #home svg{width:48px;height:47px}
+#sosb{background:#d8332f;box-shadow:0 5px 0 #8d1a1c}#sosb:hover{background:#c42a28}
+html.nature #sosb{background:var(--b);box-shadow:0 5px 0 var(--edge)}
+
+/* Les cinq poids */
+html:not(.nature) .levels button{color:var(--ink);background:var(--n);box-shadow:inset 0 0 0 2.5px var(--ink),0 5px 0 var(--ink)}
+.levels button:nth-child(1){--n:var(--n0)}.levels button:nth-child(2){--n:var(--n1)}.levels button:nth-child(3){--n:var(--n2)}.levels button:nth-child(4){--n:var(--n3)}.levels button:nth-child(5){--n:var(--n4)}
+html:not(.nature) .levels button:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 2.5px var(--ink),0 9px 0 var(--ink)}
+html:not(.nature) .levels [aria-pressed=true],html:not(.nature) .levels [aria-pressed=true]:hover{background:var(--ink);color:var(--n);transform:translateY(5px);box-shadow:none}
+html:not(.nature) .levels .st:empty::before{opacity:1}
+html:not(.nature) i[data-n]{box-shadow:inset 0 0 0 2px var(--ink)}
+html:not(.nature) i[data-n="0"]{background:var(--n0)!important}html:not(.nature) i[data-n="1"]{background:var(--n1)!important}html:not(.nature) i[data-n="2"]{background:var(--n2)!important}html:not(.nature) i[data-n="3"]{background:var(--n3)!important}html:not(.nature) i[data-n="4"]{background:var(--n4)!important}
+
+/* Contours nets et cartes blanches sur fonds vifs */
+html:not(.nature) :is(.btn.alt,.key):not(.levels *){box-shadow:inset 0 0 0 2.5px var(--ink),0 5px 0 var(--ink);color:var(--ink)}
+html:not(.nature) :is(.btn.alt,.key):not(.levels *):active{box-shadow:inset 0 0 0 2.5px var(--ink)}
+html:not(.nature) .rows>button:hover,html:not(.nature) .tile:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2.5px var(--ink),0 8px 0 var(--ink)}
+html:not(.nature) :is(.ask,.hits,.field){box-shadow:inset 0 0 0 2.5px var(--ink)}html:not(.nature) .ask{box-shadow:inset 0 0 0 2.5px var(--ink),0 6px 0 rgba(67,25,29,.18)}
+html:not(.nature) .ask:focus-within{box-shadow:inset 0 0 0 3.5px var(--ink)}
+html:not(.nature) :is(.sug button,.chip:not([aria-pressed=true])){box-shadow:inset 0 0 0 2px var(--ink),0 3px 0 var(--ink)}
+html:not(.nature) :is(.m.a,.say,#after,.note,.seg){background:var(--w)}
+html:not(.nature) #rt details{box-shadow:inset 0 0 0 2.5px var(--ink),0 5px 0 var(--ink)}html:not(.nature) #rt summary{color:var(--ink)}
+html:not(.nature) .tile .ic{width:44px;height:44px;padding:9px;border-radius:14px;background:var(--p,var(--n2));color:var(--ink)}
+.tile:nth-child(1){--p:var(--n0)}.tile:nth-child(2){--p:var(--n4)}.tile:nth-child(3){--p:var(--n1)}.tile:nth-child(4){--p:var(--rose)}.tile:nth-child(5){--p:var(--n3)}.tile:nth-child(6){--p:var(--n2)}
+html:not(.nature) .bars{border-color:var(--ink)}html:not(.nature) #hist{border-color:var(--ink)}
+html:not(.nature) #app>.view .fine{color:var(--soft)}
+
+/* Sections de l’accueil : des feuilles de couleur posées l’une sur l’autre */
+#land>section:not(#stage){position:relative;overflow-x:clip;border-radius:clamp(34px,5vw,72px) clamp(34px,5vw,72px) 0 0;margin-top:calc(-1*clamp(34px,5vw,72px));padding-bottom:calc(clamp(70px,8vw,130px) + 60px)}
+#land>section:not(#stage){padding-top:clamp(64px,8vw,130px)}
+#land :is(#law,#pocket,#wheel) h2,#base h2,#end h2{font-size:clamp(35px,5vw,80px);line-height:.98}
+#wheel{background:var(--n4)}#law{background:var(--c)}#pocket{background:var(--n1)}#base{background:var(--rose)}#land>#end{background:var(--n2);min-height:100vh;min-height:100svh;padding-bottom:clamp(70px,8vw,120px)}
+#drum button{background:var(--w);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink),0 9px 0 var(--ink)}#drum button:focus-visible{outline-color:var(--ink)}
+#hl>button{padding:24px 26px}#hl>button:nth-child(1){background:var(--n0)}#hl>button:nth-child(2){background:var(--n2)}#hl>button:nth-child(3){background:var(--rose)}
+.src{background:var(--w);border:0;border-radius:28px;padding:28px 28px 32px;box-shadow:inset 0 0 0 2.5px var(--ink),0 7px 0 var(--ink)}.srcs{gap:22px}.src h3{color:var(--ink)}
+#phone{background:var(--n2)}#phone strong{color:var(--ink)}#phone .lv i{box-shadow:inset 0 0 0 2px var(--ink),0 3px 0 var(--ink)}
+#phone .lv i:nth-child(1){background:var(--n0)}#phone .lv i:nth-child(2){background:var(--n1)}#phone .lv i:nth-child(3){background:var(--ink)}#phone .lv i:nth-child(4){background:var(--n3)}#phone .lv i:nth-child(5){background:var(--n4)}
+#phone .tx{box-shadow:inset 0 0 0 2px var(--ink)}#phone .tb{color:var(--ink)}
+#end svg{max-width:640px}#land>footer{background:var(--n2);position:relative}
+.word,.w{will-change:auto}
+@media(max-width:960px){.srcs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#p0 h1{font-size:clamp(33px,10.2vw,44px)}.panel{gap:13px}html:not(.nature) .panel{padding-top:calc(var(--head) + 6px)}#hl>button{padding:18px 20px}}
+@media(max-width:680px){html:not(.nature){--head:calc(76px + env(safe-area-inset-top,0px))}html:not(.nature) #bar{height:58px;inset:calc(8px + env(safe-area-inset-top,0px)) 8px auto;border-radius:21px;padding:0 8px;gap:7px}html:not(.nature) #bar .btn.s{padding:7px 12px;min-height:42px}
+html:not(.nature) #nav{border:0;border-radius:24px 24px 0 0;box-shadow:0 -4px 0 rgba(67,25,29,.12)}}
+@media(max-width:680px){#hb .btn{white-space:nowrap}.sub:not(.nature) #testb{display:none}html:not(.nature) #hb{height:42px}}
